@@ -1,0 +1,42 @@
+<div class="fixed bottom-4 right-4 z-50 space-y-3">
+  @for (toast of notification.notifications(); track toast.id) {
+    <div class="animate-in fade-in slide-in-from-bottom-4 duration-300 bg-white rounded-lg shadow-xl p-4 flex items-center gap-3 min-w-80 border-l-4 border-green-500">
+
+      <div class="text-2xl">
+        @if (toast.type === 'success') {
+          <span>✅</span>
+        }
+        @if (toast.type === 'error') {
+          <span>❌</span>
+        }
+        @if (toast.type === 'info') {
+          <span>ℹ️</span>
+        }
+        @if (toast.type === 'warning') {
+          <span>⚠️</span>
+        }
+      </div>
+
+      <div class="flex-1">
+        <p class="font-medium text-gray-900">{{ toast.message }}</p>
+        @if (toast.description) {
+          <p class="text-sm text-gray-600">
+            {{ toast.description }}
+          </p>
+        }
+      </div>
+
+      @if (toast.action) {
+        <button (click)="handleAction(toast)"
+          class="px-3 py-1 text-blue-600 hover:bg-blue-50:bg-gray-700 rounded-lg text-sm font-medium whitespace-nowrap">
+          {{ toast.action.label }}
+        </button>
+      }
+
+      <button (click)="notification.remove(toast.id)"
+        class="text-gray-400 hover:text-gray-600:text-gray-300 ml-2">
+        ❌
+      </button>
+    </div>
+  }
+</div>

@@ -1,0 +1,88 @@
+<div class="bg-white text-gray-900 min-h-screen flex items-center justify-center pt-2 transition-colors">
+  <div class="max-w-md w-full bg-white rounded-lg shadow-xl p-8 transition-colors">
+    <div class="flex gap-4 mb-8">
+      <button (click)="isSignup.set(false)"
+        [class]="'flex-1 py-2 px-4 rounded-lg font-bold transition ' + (!isSignup() ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-800 hover:bg-gray-300')">
+        {{ translation.getLabel('login') }}
+      </button>
+      <button (click)="isSignup.set(true)"
+        [class]="'flex-1 py-2 px-4 rounded-lg font-bold transition ' + (isSignup() ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-800 hover:bg-gray-300')">
+        {{ translation.getLabel('signup') }}
+      </button>
+    </div>
+
+    @if (isSignup()) {
+      <form (ngSubmit)="handleSignup()" class="space-y-4">
+      <div>
+        <label for="signup-firstName" class="block text-sm font-medium mb-1">{{ translation.getLabel('firstName') }}</label>
+        <input type="text" id="signup-firstName" [(ngModel)]="form.firstName" name="firstName" autocomplete="given-name"
+          class="w-full px-4 py-2 rounded-lg border border-gray-300 bg-white text-gray-900 focus:border-blue-600 focus:outline-none">
+      </div>
+
+      <div>
+        <label for="signup-lastName" class="block text-sm font-medium mb-1">{{ translation.getLabel('lastName') }}</label>
+        <input type="text" id="signup-lastName" [(ngModel)]="form.lastName" name="lastName" autocomplete="family-name"
+          class="w-full px-4 py-2 rounded-lg border border-gray-300 bg-white text-gray-900 focus:border-blue-600 focus:outline-none">
+      </div>
+
+      <div>
+        <label for="signup-email" class="block text-sm font-medium mb-1">{{ translation.getLabel('email') }}</label>
+        <input type="email" id="signup-email" [(ngModel)]="form.email" name="email" autocomplete="email"
+          class="w-full px-4 py-2 rounded-lg border border-gray-300 bg-white text-gray-900 focus:border-blue-600 focus:outline-none">
+      </div>
+
+      <div>
+        <label for="signup-password" class="block text-sm font-medium mb-1">{{ translation.getLabel('password') }}</label>
+        <input type="password" id="signup-password" [(ngModel)]="form.password" name="password" autocomplete="new-password"
+          class="w-full px-4 py-2 rounded-lg border border-gray-300 bg-white text-gray-900 focus:border-blue-600 focus:outline-none">
+      </div>
+
+      <div>
+        <label for="signup-confirmPassword" class="block text-sm font-medium mb-1">{{ translation.getLabel('confirmPassword') }}</label>
+        <input type="password" id="signup-confirmPassword" [(ngModel)]="form.confirmPassword" name="confirmPassword" autocomplete="new-password"
+          class="w-full px-4 py-2 rounded-lg border border-gray-300 bg-white text-gray-900 focus:border-blue-600 focus:outline-none">
+      </div>
+
+      <button type="submit"
+        class="w-full bg-blue-600 text-white py-2 rounded-lg font-bold hover:bg-blue-700 transition">
+        {{ translation.getLabel('createAccount') }}
+      </button>
+
+      <p class="text-center text-gray-600">
+        {{ translation.getLabel('alreadyHaveAccount') }}
+        <button type="button" (click)="isSignup.set(false)" class="text-blue-600 hover:underline">
+          {{ translation.getLabel('login') }}
+        </button>
+      </p>
+      </form>
+    }
+
+    @if (!isSignup()) {
+      <form (ngSubmit)="handleLogin()" class="space-y-4">
+      <div>
+        <label for="login-email" class="block text-sm font-medium mb-1">{{ translation.getLabel('email') }}</label>
+        <input type="email" id="login-email" [(ngModel)]="form.email" name="email" autocomplete="email"
+          class="w-full px-4 py-2 rounded-lg border border-gray-300 bg-white text-gray-900 focus:border-blue-600 focus:outline-none">
+      </div>
+
+      <div>
+        <label for="login-password" class="block text-sm font-medium mb-1">{{ translation.getLabel('password') }}</label>
+        <input type="password" id="login-password" [(ngModel)]="form.password" name="password" autocomplete="current-password"
+          class="w-full px-4 py-2 rounded-lg border border-gray-300 bg-white text-gray-900 focus:border-blue-600 focus:outline-none">
+      </div>
+
+      <button type="submit"
+        class="w-full bg-blue-600 text-white py-2 rounded-lg font-bold hover:bg-blue-700 transition">
+        {{ translation.getLabel('login') }}
+      </button>
+
+      <p class="text-center text-gray-600">
+        {{ translation.getLabel('dontHaveAccount') }}
+        <button type="button" (click)="isSignup.set(true)" class="text-blue-600 hover:underline">
+          {{ translation.getLabel('signup') }}
+        </button>
+      </p>
+      </form>
+    }
+  </div>
+</div>

@@ -1,0 +1,131 @@
+<div class="bg-linear-to-r from-blue-600 to-indigo-600 text-white min-h-96 flex items-center">
+  <div class="max-w-7xl mx-auto px-4 w-full">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+      <div class="order-2 md:order-1">
+        <h1 class="text-5xl md:text-6xl font-bold mb-4">{{ translation.getLabel('welcome') }}</h1>
+        <p class="text-xl mb-8 opacity-90">{{ translation.getLabel('tagline') }}</p>
+        <a routerLink="/products"
+          class="bg-white text-blue-600 px-8 py-3 rounded-lg font-bold hover:bg-gray-100 transition inline-block">
+          {{ translation.getLabel('explore') }}
+        </a>
+      </div>
+      <div class="order-1 md:order-2 flex justify-center md:justify-end">
+        <img src="/techHub_logo.png" alt="TechHub Logo" style="width: 350px; height: 300px;" class="drop-shadow-lg rounded-2xl">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="bg-white py-16 transition-colors">
+  <div class="max-w-7xl mx-auto px-4">
+    <h2 class="text-4xl font-bold text-center mb-12">{{ translation.getLabel('whyChoose') }}</h2>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div class="text-center">
+        <div class="flex justify-center mb-0"><img width="80" height="80" src="https://img.icons8.com/plasticine/100/in-transit.png" alt="in-transit"/></div>
+        <h3 class="font-bold text-xl mb-2">{{ translation.getLabel('fastShipping') }}</h3>
+        <p class="text-gray-600">Get your products within 2-3 business days</p>
+      </div>
+      <div class="text-center">
+        <div class="text-5xl mb-8">💰</div>
+        <h3 class="font-bold text-xl mb-2">{{ translation.getLabel('bestPrices') }}</h3>
+        <p class="text-gray-600">Competitive pricing guaranteed</p>
+      </div>
+      <div class="text-center">
+        <div class="flex justify-center mb-4"><img width="64" height="64" src="https://img.icons8.com/external-nawicon-outline-color-nawicon/64/external-Secure-Payment-internet-security-nawicon-outline-color-nawicon.png" alt="external-Secure-Payment-internet-security-nawicon-outline-color-nawicon"/></div>
+        <h3 class="font-bold text-xl mb-2">{{ translation.getLabel('securePayment') }}</h3>
+        <p class="text-gray-600">Safe and encrypted transactions</p>
+      </div>
+      <div class="text-center">
+        <div class="flex justify-center mb-4"><img width="64" height="64" src="https://img.icons8.com/plasticine/100/24-hours-day-support.png" alt="24-hours-day-support"/></div>
+        <h3 class="font-bold text-xl mb-2">{{ translation.getLabel('support24x7') }}</h3>
+        <p class="text-gray-600">Dedicated customer support team</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="bg-gray-50 py-16 transition-colors">
+  <div class="max-w-7xl mx-auto px-4">
+    <h2 class="text-4xl font-bold text-center mb-12">Featured Product Categories</h2>
+    <div class="flex flex-wrap gap-6 justify-center">
+      <div class="bg-white rounded-lg shadow-md hover:shadow-xl transition w-full sm:w-60">
+        <div class="w-full h-40 bg-linear-to-br from-orange-100 to-red-100 flex items-center justify-center overflow-hidden rounded-t-lg">
+          <img src="/monitors_and_displays.jpeg" alt="Monitors & Displays" class="w-full h-full object-cover">
+        </div>
+        <div class="p-4">
+          <h3 class="font-bold text-lg mb-2">Monitors & Displays</h3>
+          <p class="text-gray-600 text-sm mb-4">4K and Ultra-wide displays for every need</p>
+          <a routerLink="/products" class="text-blue-600 font-semibold hover:text-blue-700">Explore →</a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-lg shadow-md hover:shadow-xl transition w-full sm:w-60">
+        <div class="w-full h-40 bg-linear-to-br from-purple-100 to-pink-100 flex items-center justify-center overflow-hidden rounded-t-lg">
+          <img src="/audio_equipment.jpeg" alt="Audio Equipment" class="w-full h-full object-cover">
+        </div>
+        <div class="p-4">
+          <h3 class="font-bold text-lg mb-2">Audio Equipment</h3>
+          <p class="text-gray-600 text-sm mb-4">Premium sound for audiophiles</p>
+          <a routerLink="/products" class="text-blue-600 font-semibold hover:text-blue-700">Explore →</a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-lg shadow-md hover:shadow-xl transition w-full sm:w-60">
+        <div class="w-full h-40 bg-linear-to-br from-green-100 to-blue-100 flex items-center justify-center overflow-hidden rounded-t-lg">
+          <img src="/computers_and_laptops.jpeg" alt="Computers" class="w-full h-full object-cover">
+        </div>
+        <div class="p-4">
+          <h3 class="font-bold text-lg mb-2">Computers & Laptops</h3>
+          <p class="text-gray-600 text-sm mb-4">Latest tech for work and gaming</p>
+          <a routerLink="/products" class="text-blue-600 font-semibold hover:text-blue-700">Explore →</a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-lg shadow-md hover:shadow-xl transition w-full sm:w-60">
+        <div class="w-full h-40 bg-linear-to-br from-yellow-100 to-orange-100 flex items-center justify-center overflow-hidden rounded-t-lg text-4xl">
+          <img src="/mobile_devices.jpeg" alt="Mobile Devices" class="w-full h-full object-cover">
+        </div>
+        <div class="p-4">
+          <h3 class="font-bold text-lg mb-2">Mobile Devices</h3>
+          <p class="text-gray-600 text-sm mb-4">Smartphones and tablets for everyone</p>
+          <a routerLink="/products" class="text-blue-600 font-semibold hover:text-blue-700">Explore →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="bg-white py-16 transition-colors" #statsSection>
+  <div class="max-w-7xl mx-auto px-4">
+    <h2 class="text-4xl font-bold text-center mb-12">Why Customers Love Us</h2>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div class="text-center p-6 bg-blue-50 rounded-lg">
+        <div class="text-5xl font-bold text-blue-600 mb-2">{{ (customersCount() / 1000).toFixed(0) }}K+</div>
+        <p class="text-gray-600 font-semibold">Happy Customers</p>
+      </div>
+      <div class="text-center p-6 bg-green-50 rounded-lg">
+        <div class="text-5xl font-bold text-green-600 mb-2">{{ (productsCount() / 1000).toFixed(0) }}K+</div>
+        <p class="text-gray-600 font-semibold">Products Available</p>
+      </div>
+      <div class="text-center p-6 bg-purple-50 rounded-lg">
+        <div class="text-5xl font-bold text-purple-600 mb-2">{{ brandsCount() }}+</div>
+        <p class="text-gray-600 font-semibold">Top Brands</p>
+      </div>
+      <div class="text-center p-6 bg-yellow-50 rounded-lg">
+        <div class="text-5xl font-bold text-yellow-600 mb-2">{{ ratingCount() }}★</div>
+        <p class="text-gray-600 font-semibold">Average Rating</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="bg-linear-to-r from-blue-600 to-indigo-600 text-white py-16">
+  <div class="max-w-7xl mx-auto px-4 text-center">
+    <h2 class="text-4xl font-bold mb-4">Ready to Find Your Tech?</h2>
+    <p class="text-xl mb-8 opacity-90">Browse our extensive collection of premium electronics</p>
+    <a routerLink="/products" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-bold hover:bg-gray-100 transition inline-block">
+      Start Shopping Now
+    </a>
+  </div>
+</div>
+

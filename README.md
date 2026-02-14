@@ -1,59 +1,60 @@
-# EcommerceApp
+# TechHub - Ecommerce Angular Application
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.4.
+A professional ecommerce platform built with **Angular 21** and **Tailwind CSS**.
 
-## Development server
-
-To start a local development server, run:
+## 🚀 Quick Start
 
 ```bash
-ng serve
+cd ecommerce-app
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open `http://localhost:4200`
 
-## Code scaffolding
+## ✨ Features
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- 10 real electronics products
+- Shopping cart (persistent localStorage)
+- Multi-language support (English, Hindi)
+- Product search & filtering (category, price)
+- Product details page with specifications
+- Smart pagination (8 items/page)
+- Responsive design (mobile, tablet, desktop)
+- Real product ratings & reviews
+- Related product recommendations
+- Cart item count badge
 
-```bash
-ng generate component component-name
+## 📁 Project Structure
+
+```
+src/app/
+├── components/          # Pages (header, footer, home, products, etc.)
+├── services/            # Business logic (product, cart, translation, pagination)
+├── app.routes.ts        # Routing configuration
+└── app.config.ts        # App setup
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 📱 Pages
 
-```bash
-ng generate --help
-```
+| Page | Route | Features |
+|------|-------|----------|
+| Home | `/` | Hero, features, newsletter |
+| Shop | `/products` | Grid, filters, search |
+| Details | `/product/:id` | Specs, reviews, related items |
+| Cart | `/cart` | Items, quantities |
+| About | `/about` | Company info |
 
-## Building
+## 🛠 Tech Stack
 
-To build the project run:
+- Angular 21
+- Tailwind CSS 4
+- TypeScript
+- RxJS & Signals
 
-```bash
-ng build
-```
+## 📝 Customize
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+**Add Product**: Edit `product.service.ts`
+**Change Colors**: Edit `tailwind.config.js`
+**Update Copy**: Edit component `.html` files
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+**Status**: ✅ Production Ready

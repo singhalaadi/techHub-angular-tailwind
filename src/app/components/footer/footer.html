@@ -1,0 +1,68 @@
+<footer class="bg-white text-gray-700 py-8 border-t border-gray-200 transition-colors">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="grid grid-cols-2 lg:grid-cols-5 gap-4 md:gap-6 lg:gap-8 mb-8">
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <span class="text-2xl"><img src="/techHub_logo.png" alt="TechHub Logo" style="width: 40px; height: 40px;"></span>
+          <h3 class="text-lg font-bold text-gray-900">TechHub</h3>
+        </div>
+        <p class="text-gray-600 text-sm">Your ultimate destination for premium electronics and gadgets.</p>
+      </div>
+
+      <div>
+        <h3 class="font-bold text-gray-900 mb-4">{{ translation.getLabel('shop') }}</h3>
+        <ul class="space-y-2 text-sm text-gray-600">
+          <li><a routerLink="/products" class="hover:text-gray-900 transition">All Products</a></li>
+          <li><a href="#" class="hover:text-gray-900 transition">Categories</a></li>
+          <li><a href="#" class="hover:text-gray-900 transition">New Arrivals</a></li>
+          <li><a href="#" class="hover:text-gray-900 transition">On Sale</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-bold text-gray-900 mb-4">Support</h3>
+        <ul class="space-y-2 text-sm text-gray-600">
+          <li><a href="#" class="hover:text-gray-900 transition">Contact Us</a></li>
+          <li><a href="#" class="hover:text-gray-900 transition">Shipping Info</a></li>
+          <li><a href="#" class="hover:text-gray-900 transition">Returns</a></li>
+          <li><a href="#" class="hover:text-gray-900 transition">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-bold text-gray-900 mb-4">Company</h3>
+        <ul class="space-y-2 text-sm text-gray-600">
+          <li><a href="#" class="hover:text-gray-900 transition">Careers</a></li>
+          <li><a href="#" class="hover:text-gray-900 transition">Blog</a></li>
+          <li><a href="#" class="hover:text-gray-900 transition">Partners</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-bold text-gray-900 mb-4">{{ translation.getLabel('newsletter') }}</h3>
+        <p class="text-sm text-gray-600 mb-4">{{ translation.getLabel('newsletterDesc') }}</p>
+        <form (ngSubmit)="subscribeNewsletter()" class="flex flex-col gap-2">
+          <input type="email" id="newsletter-email" [(ngModel)]="newsletter" name="newsletter" autocomplete="email"
+            [placeholder]="translation.getLabel('enterEmail')"
+            class="px-3 py-2 rounded text-gray-800 border border-gray-300 outline-blue-600 focus:ring-2 focus:ring-blue-600 placeholder-gray-500 text-sm">
+          <button type="submit"
+            class="px-4 py-2 bg-blue-600 text-white font-bold rounded hover:bg-blue-700 transition text-sm">
+            {{ translation.getLabel('subscribe') }}
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="border-t border-gray-200 pt-6">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-gray-600 text-sm">&copy; 2026 TechHub. All rights reserved.</p>
+        <div class="flex gap-4">
+          <a href="https://facebook.com" target="_blank" title="Facebook" class="hover:opacity-70 transition"><img width="24" height="24" src="https://img.icons8.com/fluency/48/facebook-new.png" alt="facebook-new"/></a>
+          <a href="https://x.com" target="_blank" title="Twitter/X" class="hover:opacity-70 transition"><img width="24" height="24" src="https://img.icons8.com/color/48/twitterx--v1.png" alt="twitter-x"/></a>
+          <a href="https://instagram.com" target="_blank" title="Instagram" class="hover:opacity-70 transition"><img width="24" height="24" src="https://img.icons8.com/fluency/48/instagram-new.png" alt="instagram-new"/></a>
+          <a href="https://youtube.com" target="_blank" title="YouTube" class="hover:opacity-70 transition"><img width="24" height="24" src="https://img.icons8.com/color/48/youtube-play.png" alt="youtube-play"/></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

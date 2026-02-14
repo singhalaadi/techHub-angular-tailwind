@@ -1,0 +1,84 @@
+<div class="min-h-screen bg-gray-50 text-gray-900 py-8 transition-colors">
+  <div class="max-w-7xl mx-auto px-4">
+    <h1 class="text-4xl font-bold mb-8">{{ translation.getLabel('cart') }}</h1>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div class="lg:col-span-2">
+        @if (cart.items().length === 0) {
+        <div class="bg-white rounded-lg shadow p-8 text-center transition-colors">
+          <p class="text-xl text-gray-600 mb-4">Your cart is empty 🛒</p>
+          <a routerLink="/products" class="text-blue-600 hover:text-blue-700 font-medium">Continue Shopping</a>
+        </div>
+        }
+
+        @if (cart.items().length > 0) {
+        <div class="space-y-4">
+          @for (item of cart.items(); track item.id) {
+          <div class="bg-white rounded-lg shadow p-6 transition-colors">
+            <div class="flex gap-6 items-start">
+              <div
+                class="w-24 h-24 bg-linear-to-br from-blue-50 to-indigo-100 rounded-lg shrink-0 overflow-hidden flex items-center justify-center">
+                <img [src]="item.image" [alt]="item.name" class="w-full h-full object-cover"
+                  (error)="onImageError($event)">
+              </div>
+              <div class="flex-1">
+                <h3 class="font-bold text-lg text-gray-900">{{ item.name }}</h3>
+                <p class="text-blue-600 font-bold text-lg">{{ '$' }}{{ item.price }}</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button (click)="cart.updateQuantity(item.id, item.quantity - 1)"
+                  class="px-2 py-1 bg-gray-200 text-gray-900 rounded hover:bg-gray-300 transition">-</button>
+                <span class="px-4 text-gray-900">{{ item.quantity }}</span>
+                <button (click)="cart.updateQuantity(item.id, item.quantity + 1)"
+                  class="px-2 py-1 bg-gray-200 text-gray-900 rounded hover:bg-gray-300 transition">+</button>
+              </div>
+              <div class="text-right">
+                <p class="text-2xl font-bold text-gray-900">{{ '$' }}{{ (item.price * item.quantity).toFixed(2) }}</p>
+                <button (click)="removeItem(item.id, item.name)"
+                  class="mt-2 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 active:scale-95 transition font-medium text-sm">
+                  {{ translation.getLabel('remove') }}
+                </button>
+              </div>
+            </div>
+          </div>
+          }
+        </div>
+        }
+      </div>
+
+      @if (cart.items().length > 0) {
+      <div class="bg-white rounded-lg shadow p-8 h-fit sticky top-20 transition-colors">
+        <h2 class="font-bold text-2xl mb-6 text-gray-900">{{ translation.getLabel('total') }}</h2>
+
+        <div class="space-y-3 mb-6 pb-6 border-b border-gray-200 transition-colors">
+          <div class="flex justify-between text-gray-900">
+            <span>Subtotal</span>
+            <span>{{ '$' }}{{ (cart.getTotal()).toFixed(2) }}</span>
+          </div>
+          <div class="flex justify-between text-gray-900">
+            <span>Shipping</span>
+            <span class="text-green-600">Free</span>
+          </div>
+          <div class="flex justify-between text-gray-900">
+            <span>Tax (10%)</span>
+            <span>{{ '$' }}{{ (cart.getTotal() * 0.1).toFixed(2) }}</span>
+          </div>
+        </div>
+
+        <div class="flex justify-between text-2xl font-bold mb-6 text-gray-900">
+          <span>Total</span>
+          <span class="text-blue-600">{{ '$' }}{{ (cart.getTotal() * 1.1).toFixed(2) }}</span>
+        </div>
+
+        <a routerLink="/checkout"
+          class="block w-full bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700 transition mb-4 text-center">
+          {{ translation.getLabel('checkout') }}
+        </a>
+
+        <a routerLink="/products" class="block text-center text-blue-600 hover:text-blue-700 font-medium transition">
+          Continue Shopping
+        </a>
+      </div>
+      }
+    </div>
+  </div>
+</div>

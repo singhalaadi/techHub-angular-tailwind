@@ -1,0 +1,65 @@
+<div class="bg-gray-50 text-gray-900 min-h-screen transition-colors">
+  <div class="bg-blue-600 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4">
+      <h1 class="text-4xl font-bold mb-4">{{ translation.getLabel('aboutTitle') }}</h1>
+      <p class="text-xl opacity-90">{{ translation.getLabel('aboutTagline') }}</p>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
+      <div>
+        <h2 class="text-3xl font-bold mb-4">{{ translation.getLabel('ourStory') }}</h2>
+        <p class="text-gray-600 mb-4">Founded in 2026, TechHub has become a leading online retailer for premium electronics and gadgets. We are committed to providing our customers with the latest technology at unbeatable prices.</p>
+        <p class="text-gray-600 mb-4">Our mission is to make quality electronics accessible to everyone. We carefully curate our product selection to ensure only the best items are available to our customers.</p>
+        <p class="text-gray-600">With thousands of satisfied customers worldwide, TechHub continues to grow and innovate in the e-commerce space.</p>
+      </div>
+      <div class="flex justify-center flex-col items-center">
+        <div class="text-8xl mb-4 "><img src="/techHub_logo.png" alt="TechHub Logo" style="width: 300px; height: 250px;" class="drop-shadow-lg rounded-2xl"></div>
+        <p class="text-gray-600">{{ translation.getLabel('innovation') }}</p>
+      </div>
+    </div>
+
+    <div class="mb-16">
+      <h2 class="text-3xl font-bold mb-8 text-center">{{ translation.getLabel('ourValues') }}</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white p-8 rounded-lg shadow hover:shadow-lg transition-colors">
+          <div class="text-5xl mb-4">🎯</div>
+          <h3 class="font-bold text-xl mb-3">{{ translation.getLabel('quality') }}</h3>
+          <p class="text-gray-600">{{ translation.getLabel('qualityDesc') }}</p>
+        </div>
+        <div class="bg-white p-8 rounded-lg shadow hover:shadow-lg transition-colors">
+          <div class="text-5xl mb-4">💡</div>
+          <h3 class="font-bold text-xl mb-3">{{ translation.getLabel('innovationTitle') }}</h3>
+          <p class="text-gray-600">{{ translation.getLabel('innovationDesc') }}</p>
+        </div>
+        <div class="bg-white p-8 rounded-lg shadow hover:shadow-lg transition-colors">
+          <div class="text-5xl mb-4">👥</div>
+          <h3 class="font-bold text-xl mb-3">{{ translation.getLabel('customerFocus') }}</h3>
+          <p class="text-gray-600">{{ translation.getLabel('customerFocusDesc') }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-blue-600 text-white py-12 rounded-lg" #statsSection>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
+        <div>
+          <div class="text-4xl font-bold mb-2">{{ (customersCount() / 1000).toFixed(0) }}K+</div>
+          <p>Happy Customers</p>
+        </div>
+        <div>
+          <div class="text-4xl font-bold mb-2">{{ (productsCount() / 1000).toFixed(0) }}K+</div>
+          <p>Products Available</p>
+        </div>
+        <div>
+          <div class="text-4xl font-bold mb-2">{{ brandsCount() }}+</div>
+          <p>Top Brands</p>
+        </div>
+        <div>
+          <div class="text-4xl font-bold mb-2">{{ ratingCount() }}★</div>
+          <p>Average Rating</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
